@@ -1,0 +1,156 @@
+# Agentic Software Delivery — Decision Chart
+# The step-by-step path a change takes from intake to full rollout,
+# for both frontend and backend work. Render with:
+#   d2 diagrams/decision-chart.d2 diagrams/decision-chart.svg
+#
+# For a brand-new service, run foundation-phase.d2 first — this chart
+# assumes components, data model, interface spec, and persistence already
+# exist, and picks up at ongoing incremental delivery.
+
+direction: down
+
+intake: "1. Intake & Framing\n(what problem, for whom, why now)" {
+  style.fill: "#eef2ff"
+}
+
+classify: "Frontend, backend,\nor full-stack change?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+spec: "2. Write the spec\n(acceptance criteria, non-goals,\nrollback plan)"
+
+spike: "Unknowns or new tech?\nNeed a spike?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+timebox: "Time-boxed spike\n(throwaway code, answers\nthe open question only)" {
+  style.fill: "#fff7ed"
+}
+
+branch: "3. Branch from trunk\n(small, named for the change,\nshort-lived)"
+
+plan: "4. Decompose into the smallest\nreversible, independently-shippable steps"
+
+frontend_loop: "Frontend Implementation Loop" {
+  style.fill: "#f0fdf4"
+  write_test: "Write/extend component,\ninteraction, or a11y test"
+  implement: "Agent implements the\nsmallest slice to pass"
+  local_check: "Local verify:\nlint, types, unit, visual diff"
+  write_test -> implement -> local_check
+  local_check -> write_test: "red" {style.stroke-dash: 3}
+}
+
+backend_loop: "Backend Implementation Loop" {
+  style.fill: "#eff6ff"
+  write_test: "Write/extend contract\nand unit test"
+  implement: "Agent implements the\nsmallest slice to pass"
+  local_check: "Local verify:\nlint, types, unit, contract test"
+  write_test -> implement -> local_check
+  local_check -> write_test: "red" {style.stroke-dash: 3}
+}
+
+green_gate: "All local checks green?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+self_review: "5. Agent self-review\n(diff, blast radius, test coverage,\nwhat was NOT changed)"
+
+human_review: "6. Human review\n(intent match, risk, readability,\nsecurity-sensitive paths)" {
+  style.fill: "#fdf4ff"
+}
+
+approved: "Approved?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+revise: "Revise\n(back into the implementation loop)" {
+  style.fill: "#fff1f2"
+}
+
+ci: "7. CI pipeline\n(full build, full test suite,\nSAST / dependency scan)" {
+  style.fill: "#eff6ff"
+}
+
+ci_gate: "CI green and\nsecurity clean?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+merge: "8. Merge to trunk\n(squash, descriptive commit\nwith the why)"
+
+deploy_stage: "9. Deploy to staging\n(fully automated)"
+
+verify_stage: "10. Verify in staging\n(smoke tests, synthetic checks)"
+
+stage_gate: "Staging healthy?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+rollback_stage: "Roll back / fix forward\nbefore prod" {
+  style.fill: "#fff1f2"
+}
+
+deploy_prod: "11. Progressive production rollout\n(canary or feature flag, staged %)"
+
+observe: "12. Observe\n(metrics, logs, traces, alerts,\nuser signal)" {
+  style.fill: "#fefce8"
+}
+
+health_gate: "Healthy at this\nrollout stage?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+rollback_prod: "Automatic rollback\nor flag off" {
+  style.fill: "#fff1f2"
+}
+
+full_rollout: "13. Full rollout"
+
+feedback: "14. Feedback loop\n(customer signal, telemetry,\nretro — feeds the next Intake)" {
+  style.fill: "#eef2ff"
+}
+
+intake -> classify
+classify -> spec: "frontend"
+classify -> spec: "backend"
+classify -> spec: "full-stack"
+spec -> spike
+spike -> timebox: "yes"
+spike -> branch: "no"
+timebox -> branch
+branch -> plan
+plan -> frontend_loop: "frontend work"
+plan -> backend_loop: "backend work"
+frontend_loop -> green_gate
+backend_loop -> green_gate
+green_gate -> self_review: "yes"
+green_gate -> frontend_loop: "no"
+green_gate -> backend_loop: "no"
+self_review -> human_review
+human_review -> approved
+approved -> ci: "yes"
+approved -> revise: "no"
+revise -> frontend_loop
+revise -> backend_loop
+ci -> ci_gate
+ci_gate -> merge: "yes"
+ci_gate -> revise: "no"
+merge -> deploy_stage
+deploy_stage -> verify_stage
+verify_stage -> stage_gate
+stage_gate -> deploy_prod: "yes"
+stage_gate -> rollback_stage: "no"
+rollback_stage -> revise
+deploy_prod -> observe
+observe -> health_gate
+health_gate -> full_rollout: "yes"
+health_gate -> rollback_prod: "no"
+rollback_prod -> revise
+full_rollout -> feedback
+feedback -> intake: "next iteration" {style.stroke-dash: 4}

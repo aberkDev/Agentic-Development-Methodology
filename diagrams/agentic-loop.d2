@@ -1,0 +1,51 @@
+# The core loop inside each Implementation Loop box in decision-chart.d2.
+# This is where "disciplined fundamentals" actually live: test-first,
+# small steps, and a human checkpoint before anything ships.
+# Render with: d2 diagrams/agentic-loop.d2 diagrams/agentic-loop.svg
+
+direction: down
+
+intent: "Human states intent\n& constraints" {
+  style.fill: "#eef2ff"
+}
+
+plan: "Agent proposes a plan\n(files, approach, risk, blast radius)"
+
+checkpoint1: "Human checkpoint:\nis the plan sane?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+test_first: "Agent writes a failing test\n(red)"
+
+implement: "Agent implements the\nsmallest change to pass"
+
+run: "Agent runs tests, lints,\nand type-checks locally"
+
+green: "Green?" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+diff_review: "Agent summarizes the diff\nand its reasoning"
+
+checkpoint2: "Human checkpoint:\nreview the diff" {
+  shape: diamond
+  style.fill: "#fef9c3"
+}
+
+commit: "Small, reversible commit"
+
+next: "Next smallest step,\nor done"
+
+intent -> plan -> checkpoint1
+checkpoint1 -> test_first: "approved"
+checkpoint1 -> plan: "revise plan"
+test_first -> implement -> run -> green
+green -> test_first: "no — debug" {style.stroke-dash: 3}
+green -> diff_review: "yes"
+diff_review -> checkpoint2
+checkpoint2 -> commit: "approved"
+checkpoint2 -> implement: "changes requested"
+commit -> next
+next -> intent: "more scope remains" {style.stroke-dash: 4}

@@ -1,0 +1,55 @@
+# The 24 Capabilities, adapted for agentic software development.
+# A taxonomy board, not a flow — see capabilities/24-capabilities.md for detail.
+# Render with: d2 diagrams/capability-map.d2 diagrams/capability-map.svg
+
+direction: right
+
+cd: "Continuous Delivery" {
+  style.fill: "#eff6ff"
+  c1: "1. Version control\nfor everything an agent touches"
+  c2: "2. Automate the\ndeployment pipeline"
+  c3: "3. Continuous integration\non every change"
+  c4: "4. Trunk-based development\n(short-lived branches)"
+  c5: "5. Test automation\n(fast, reliable, owned)"
+  c6: "6. Test data management"
+  c7: "7. Shift left on security"
+  c8: "8. Continuous delivery\n(always releasable)"
+}
+
+arch: "Architecture" {
+  style.fill: "#f0fdf4"
+  a1: "9. Loosely coupled,\nagent-legible architecture"
+  a2: "10. Architect for\nempowered teams (and agents)"
+}
+
+product: "Product & Process" {
+  style.fill: "#fefce8"
+  p1: "11. Gather and act on\ncustomer feedback"
+  p2: "12. Visualize the\nvalue stream"
+  p3: "13. Work in small batches"
+  p4: "14. Foster experimentation"
+}
+
+lean: "Lean Management\n& Monitoring" {
+  style.fill: "#fdf4ff"
+  l1: "15. Lightweight\nchange approval"
+  l2: "16. Monitor app and infra\nto inform decisions"
+  l3: "17. Proactive\nsystem health checks"
+  l4: "18. WIP limits"
+  l5: "19. Visualize work\nand quality"
+}
+
+culture: "Culture" {
+  style.fill: "#fff7ed"
+  k1: "20. Generative\n(Westrum) culture"
+  k2: "21. Encourage and\nsupport learning"
+  k3: "22. Cross-team\ncollaboration"
+  k4: "23. Meaningful work,\ngood tools"
+  k5: "24. Transformational\nleadership"
+}
+
+cd -> arch: "enables" {style.stroke-dash: 4}
+arch -> product: "enables" {style.stroke-dash: 4}
+product -> lean: "enables" {style.stroke-dash: 4}
+lean -> culture: "enables" {style.stroke-dash: 4}
+culture -> cd: "reinforces" {style.stroke-dash: 4}
