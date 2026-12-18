@@ -54,6 +54,10 @@ exists to keep those habits in place.
 - [`Agentic-Software-Development-Methodology.pptx`](Agentic-Software-Development-Methodology.pptx)
   — a 24-slide deck covering the whole program, for sharing with people who
   won't read the markdown.
+- [`agents/`](agents/README.md) — Claude Code subagents that operationalize
+  this methodology; [`agents/initializer.md`](agents/initializer.md) runs
+  the entire Foundation Phase for a brand-new service, interview through
+  walking skeleton.
 
 ## Diagrams
 
@@ -92,6 +96,9 @@ methodology/
   VALUES.md                       core values
   RESOURCES.md                    favorite books, reports, tools
   Agentic-Software-Development-Methodology.pptx   24-slide deck of the whole program
+  agents/
+    README.md                      purpose and convention for this directory
+    initializer.md                 runs the Foundation Phase for a new service
   capabilities/
     24-capabilities.md            the 24 capabilities, adapted
   process/
