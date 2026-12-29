@@ -59,6 +59,28 @@ exists to keep those habits in place.
   the entire Foundation Phase for a brand-new service, interview through
   walking skeleton.
 
+## Set up the skills in a new repo
+
+To stand up a new repo on this methodology, pull just the
+[`agents/`](agents/README.md) skill definitions into its
+`.claude/agents/` directory (this gives you `initializer.md`, which drives
+the Foundation Phase end to end). Run from the root of the new repo.
+
+**Linux/macOS:**
+
+```bash
+tmp=$(mktemp -d) && git clone --depth 1 https://github.com/aberkDev/Agentic-Development-Methodology.git "$tmp" && mkdir -p .claude/agents && find "$tmp/agents" -maxdepth 1 -name '*.md' ! -name 'README.md' -exec cp {} .claude/agents/ \; && rm -rf "$tmp"
+```
+
+**Windows (PowerShell):**
+
+```powershell
+$tmp = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([System.IO.Path]::GetRandomFileName())); git clone --depth 1 https://github.com/aberkDev/Agentic-Development-Methodology.git $tmp; New-Item -ItemType Directory -Force .claude/agents | Out-Null; Get-ChildItem (Join-Path $tmp "agents") -Filter *.md | Where-Object { $_.Name -ne "README.md" } | Copy-Item -Destination .claude/agents; Remove-Item -Recurse -Force $tmp
+```
+
+Then in the new repo, invoke the initializer with Claude Code (`claude`
+→ `@initializer` or `/agents`) to run the interview and scaffold.
+
 ## Diagrams
 
 Written in [D2](https://d2lang.com). Render any of them with:
